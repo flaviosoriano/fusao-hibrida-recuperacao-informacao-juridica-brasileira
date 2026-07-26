@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jurisrank-br"
+version = "1.0.0"
+description = "Dataset preparation and benchmark tooling for Brazilian legal information retrieval."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+  "accelerate>=0.33",
+  "datasets>=2.19",
+  "gdown>=6.0.0",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "pyarrow>=15.0",
+  "pyyaml>=6.0",
+  "safetensors>=0.4",
+  "sentence-transformers>=2.7",
+  "torch>=2.4",
+  "tqdm>=4.66",
+  "transformers>=4.51",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0",
+]
+eval = [
+  "ir-measures>=0.3",
+  "ranx>=0.3",
+]
+
+[tool.uv]
+package = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["tests"]

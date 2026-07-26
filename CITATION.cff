@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying STIL 2026 paper."
+title: "Fusão Híbrida para Recuperação de Informação Jurídica Brasileira"
+version: 1.0.0
+date-released: 2026-07-26
+license: MIT
+conference: "STIL 2026"
+authors:
+  - family-names: Soriano
+    given-names: Flávio
+    affiliation: "Universidade Federal de Minas Gerais"
+  - family-names: Evangelista
+    given-names: Guilherme
+    affiliation: "Universidade Federal de Minas Gerais"
+  - family-names: França
+    given-names: Celso
+    affiliation: "Universidade Federal de Minas Gerais"
+  - family-names: Pappa
+    given-names: Gisele
+    affiliation: "Universidade Federal de Minas Gerais"
+  - family-names: "Meira Jr."
+    given-names: Wagner
+    affiliation: "Universidade Federal de Minas Gerais"
+  - family-names: Gonçalves
+    given-names: Marcos
+    affiliation: "Universidade Federal de Minas Gerais"

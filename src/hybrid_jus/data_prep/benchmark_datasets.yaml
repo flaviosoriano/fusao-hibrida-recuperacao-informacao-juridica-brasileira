@@ -1,0 +1,132 @@
+version: 1
+description: "JUÁ benchmark datasets for Brazilian legal information retrieval."
+
+defaults:
+  configs:
+    corpus: corpus
+    queries: queries
+    qrels: default
+  local_validation:
+    enabled: true
+    source_split: train
+    validation_ratio: 0.1
+    seed: 42
+
+datasets:
+  jua:
+    hf_id: ufca-llms/jua
+    display_name: "JUÁ-Juris"
+    role: "new train/test benchmark split"
+    retrieval_regime: "jurisprudence retrieval"
+    document_type: "TCU curated jurisprudence excerpts"
+    query_style: "enunciado-based queries"
+    relevance: "binary exact positive pair"
+    final_test: true
+    configs:
+      corpus: corpus
+      queries: queries
+      qrels: default
+    official_splits:
+      train: train
+      test: test
+    field_mapping:
+      query_text: [enunciado, ENUNCIADO, text, query, question]
+      doc_text: [excerto, EXCERTO, text, contents, document, passage]
+      title: [title, TITULO, assunto, ASSUNTO]
+      query_id: [_id, id, query-id, query_id, qid]
+      doc_id: [_id, id, corpus-id, corpus_id, doc_id]
+      qrel_query_id: [query-id, query_id, qid, _id, id]
+      qrel_doc_id: [corpus-id, corpus_id, doc_id, _id, id]
+      qrel_score: [score, relevance, label]
+
+  juris_tcu:
+    hf_id: ufca-llms/juris-tcu
+    display_name: "JurisTCU"
+    role: "adapted external benchmark"
+    retrieval_regime: "jurisprudence retrieval"
+    document_type: "TCU jurisprudence excerpts"
+    query_style: "real keyword queries plus synthetic queries"
+    relevance: "expert-verified relevance judgments"
+    final_test: true
+    configs:
+      corpus: corpus
+      queries: queries
+      qrels: default
+    field_mapping:
+      query_text: [text, query, question, enunciado, ENUNCIADO]
+      doc_text: [EXCERTO, excerto, text]
+      title: [title, TITULO, assunto, ASSUNTO]
+      query_id: [_id, id, query-id, query_id, qid]
+      doc_id: [_id, id, corpus-id, corpus_id, doc_id]
+      qrel_query_id: [query-id, query_id, qid]
+      qrel_doc_id: [corpus-id, corpus_id, doc_id]
+      qrel_score: [score, relevance, label]
+
+  normas_tcu:
+    hf_id: ufca-llms/normas-tcu
+    display_name: "NormasTCU"
+    role: "adapted external benchmark"
+    retrieval_regime: "regulatory / normative retrieval"
+    document_type: "TCU normative acts"
+    query_style: "short keyword queries plus richer queries"
+    relevance: "three-level graded relevance"
+    final_test: true
+    configs:
+      corpus: corpus
+      queries: queries
+      qrels: default
+    field_mapping:
+      query_text: [text, query, question]
+      doc_text: [ASSUNTO, assunto, TEXTONORMA, textonorma, text]
+      title: [ASSUNTO, assunto, title, TITULO]
+      query_id: [_id, id, query-id, query_id, qid]
+      doc_id: [_id, id, corpus-id, corpus_id, doc_id]
+      qrel_query_id: [query-id, query_id, qid]
+      qrel_doc_id: [corpus-id, corpus_id, doc_id]
+      qrel_score: [score, relevance, label]
+
+  ulysses_rf:
+    hf_id: ufca-llms/Ulysses-RFCorpus
+    display_name: "Ulysses-RFCorpus"
+    role: "adapted external benchmark"
+    retrieval_regime: "legislative retrieval"
+    document_type: "legislative documents with operational feedback"
+    query_style: "real user-oriented legislative queries"
+    relevance: "real relevance feedback"
+    final_test: true
+    configs:
+      corpus: corpus
+      queries: queries
+      qrels: default
+    field_mapping:
+      query_text: [text, query, question, consulta, ementa]
+      doc_text: [text, contents, document, passage, inteiro_teor, full_text, ementa]
+      title: [title, name, ementa]
+      query_id: [_id, id, query-id, query_id, qid]
+      doc_id: [_id, id, corpus-id, corpus_id, doc_id]
+      qrel_query_id: [query-id, query_id, qid]
+      qrel_doc_id: [corpus-id, corpus_id, doc_id]
+      qrel_score: [score, relevance, label]
+
+  br_taxqa:
+    hf_id: ufca-llms/BR-TaxQA
+    display_name: "BR-TaxQA-R"
+    role: "adapted external benchmark"
+    retrieval_regime: "question-driven legal retrieval"
+    document_type: "tax answers and linked reference material"
+    query_style: "FAQ-style tax questions"
+    relevance: "graded relevance"
+    final_test: true
+    configs:
+      corpus: corpus
+      queries: queries
+      qrels: default
+    field_mapping:
+      query_text: [text, query, question, pergunta]
+      doc_text: [text, answer, resposta, contents, document, passage]
+      title: [title, name, pergunta]
+      query_id: [_id, id, query-id, query_id, qid]
+      doc_id: [_id, id, corpus-id, corpus_id, doc_id]
+      qrel_query_id: [query-id, query_id, qid]
+      qrel_doc_id: [corpus-id, corpus_id, doc_id]
+      qrel_score: [score, relevance, label]

@@ -1,0 +1,111 @@
+defaults:
+  prepared: artifacts/data/prepared
+  dataset: all
+  metrics: [NDCG@10, MRR@10, MAP@10, Recall@10]
+  iterations: 10000
+  alpha: 0.05
+
+datasets:
+  - br_taxqa
+  - jua
+  - juris_tcu
+  - normas_tcu
+  - ulysses_rf
+
+runs:
+  - id: rerank_qwen3_4b
+    kind: rerank
+    model: Qwen/Qwen3-Embedding-4B
+    candidate_runs: outputs/runs/bm25
+    output: outputs/runs/rerank
+    cache: artifacts/cache/rerank
+    report: outputs/results/rerank/qwen3-embedding-4b/metrics.csv
+
+  - id: rerank_qwen3_8b
+    kind: rerank
+    model: Qwen/Qwen3-Embedding-8B
+    candidate_runs: outputs/runs/bm25
+    output: outputs/runs/rerank
+    cache: artifacts/cache/rerank
+    report: outputs/results/rerank/qwen3-embedding-8b/metrics.csv
+
+  - id: rerank_qwen3_4b_ft
+    kind: rerank
+    model: ufca-llms/Qwen3-Embedding-4B-jua-jurisprudencia
+    candidate_runs: outputs/runs/bm25
+    output: outputs/runs/rerank
+    cache: artifacts/cache/rerank
+    report: outputs/results/rerank/qwen3-embedding-4b-jua-jurisprudencia/metrics.csv
+
+  - id: rerank_qwen3_0_6b_ft
+    kind: rerank
+    model: ufca-llms/Qwen3-Embedding-0.6B-jua-v2
+    candidate_runs: outputs/runs/bm25
+    output: outputs/runs/rerank
+    cache: artifacts/cache/rerank
+    report: outputs/results/rerank/qwen3-embedding-0-6b-jua-v2/metrics.csv
+
+  - id: rrf_qwen3_4b_simple
+    kind: rrf
+    bm25_runs: outputs/runs/bm25
+    dense_runs: outputs/runs/dense/qwen3-embedding-4b
+    output: outputs/runs/rrf
+    output_subdir: qwen3-embedding-4b
+    mode: simple
+    k: 60
+    report: outputs/results/rrf/qwen3-embedding-4b-simple/metrics.csv
+
+  - id: rrf_qwen3_8b_simple
+    kind: rrf
+    bm25_runs: outputs/runs/bm25
+    dense_runs: outputs/runs/dense/qwen3-embedding-8b
+    output: outputs/runs/rrf
+    output_subdir: qwen3-embedding-8b
+    mode: simple
+    k: 60
+    report: outputs/results/rrf/qwen3-embedding-8b-simple/metrics.csv
+
+  - id: rrf_qwen3_4b_ft_simple
+    kind: rrf
+    bm25_runs: outputs/runs/bm25
+    dense_runs: outputs/runs/dense/qwen3-embedding-4b-jua-jurisprudencia
+    output: outputs/runs/rrf
+    output_subdir: qwen3-embedding-4b-jua-jurisprudencia
+    mode: simple
+    k: 60
+    report: outputs/results/rrf/qwen3-embedding-4b-jua-jurisprudencia-simple/metrics.csv
+
+  - id: rrf_qwen3_0_6b_ft_simple
+    kind: rrf
+    bm25_runs: outputs/runs/bm25
+    dense_runs: outputs/runs/dense/qwen3-embedding-0-6b-jua-v2
+    output: outputs/runs/rrf
+    output_subdir: qwen3-embedding-0-6b-jua-v2
+    mode: simple
+    k: 60
+    report: outputs/results/rrf/qwen3-embedding-0-6b-jua-v2-simple/metrics.csv
+
+comparisons:
+  - id: rrf_qwen3_4b_vs_rerank_qwen3_4b
+    baseline: rerank_qwen3_4b
+    treatment: rrf_qwen3_4b_simple
+    report: outputs/results/comparisons/rrf_vs_rerank/rrf_qwen3_4b_vs_rerank_qwen3_4b.csv
+    per_query_report: outputs/results/comparisons/rrf_vs_rerank/rrf_qwen3_4b_vs_rerank_qwen3_4b_per_query.csv
+
+  - id: rrf_qwen3_8b_vs_rerank_qwen3_8b
+    baseline: rerank_qwen3_8b
+    treatment: rrf_qwen3_8b_simple
+    report: outputs/results/comparisons/rrf_vs_rerank/rrf_qwen3_8b_vs_rerank_qwen3_8b.csv
+    per_query_report: outputs/results/comparisons/rrf_vs_rerank/rrf_qwen3_8b_vs_rerank_qwen3_8b_per_query.csv
+
+  - id: rrf_qwen3_4b_ft_vs_rerank_qwen3_4b_ft
+    baseline: rerank_qwen3_4b_ft
+    treatment: rrf_qwen3_4b_ft_simple
+    report: outputs/results/comparisons/rrf_vs_rerank/rrf_qwen3_4b_ft_vs_rerank_qwen3_4b_ft.csv
+    per_query_report: outputs/results/comparisons/rrf_vs_rerank/rrf_qwen3_4b_ft_vs_rerank_qwen3_4b_ft_per_query.csv
+
+  - id: rrf_qwen3_0_6b_ft_vs_rerank_qwen3_0_6b_ft
+    baseline: rerank_qwen3_0_6b_ft
+    treatment: rrf_qwen3_0_6b_ft_simple
+    report: outputs/results/comparisons/rrf_vs_rerank/rrf_qwen3_0_6b_ft_vs_rerank_qwen3_0_6b_ft.csv
+    per_query_report: outputs/results/comparisons/rrf_vs_rerank/rrf_qwen3_0_6b_ft_vs_rerank_qwen3_0_6b_ft_per_query.csv
